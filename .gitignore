@@ -1,0 +1,6 @@
+gendercount/
+__pycache__/
+*.npy
+*.joblib
+*.pickle
+*.keras

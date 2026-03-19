@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Results - Gender Predictor AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+    
+    <main class="container result-container">
+        <div class="glass-card slide-up">
+            <header class="header">
+                <h1>Prediction <span class="accent">Insights</span></h1>
+                <p>Analyzed {{ total }} valid names successfully.</p>
+            </header>
+            
+            <div class="stats-row">
+                <div class="stat-card stat-male">
+                    <h3>Male Count</h3>
+                    <div class="number">{{ male_count }}</div>
+                </div>
+                <div class="stat-card stat-female">
+                    <h3>Female Count</h3>
+                    <div class="number">{{ female_count }}</div>
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Predicted Gender</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in results %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>
+                                <span class="badge {% if item.gender == 'Male' %}badge-male{% else %}badge-female{% endif %}">
+                                    {{ item.gender }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="action-footer">
+                <a href="/" class="submit-btn action-btn">
+                    <span>Analyze More Names</span>
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
